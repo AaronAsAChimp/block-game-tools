@@ -8,7 +8,7 @@ import path from 'path';
 const gunzip = promisify(gz);
 
 export async function loadSchematic(filename, compressed) {
-	const dataPath = path.join(import.meta.dirname, `data/`, filename);
+	const dataPath = path.join(import.meta.dirname, `data`, filename);
 	const file = await fs.readFile(dataPath);
 
 	let buffer = null;

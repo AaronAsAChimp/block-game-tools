@@ -39,6 +39,39 @@ function transferInv(c) {
 	}
 }
 
+/**
+ * @param  {number} x
+ * @param  {number} y
+ * @param  {number} z
+ *
+ * @return {number}
+ */
+function xyzToRed(x, y, z) {
+	return x *  3.2409699 + y * -1.5373831 + z * -0.4986107;
+}
+
+/**
+ * @param  {number} x
+ * @param  {number} y
+ * @param  {number} z
+ *
+ * @return {number}
+ */
+function xyzToGreen(x, y, z) {
+	return x * -0.9692436 + y *  1.8759675 + z *  0.0415550;
+}
+
+/**
+ * @param  {number} x
+ * @param  {number} y
+ * @param  {number} z
+ *
+ * @return {number}
+ */
+function xyzToBlue(x, y, z) {
+	return x *  0.0556300 + y * -0.2039769 + z *  1.0569715;
+}
+
 export class Color {
 
 	/**
@@ -197,9 +230,9 @@ export class RGBColor extends Color {
 		const bLinear = linear.b;
 
 		return new XYZColor(
-			(rLinear * sxm[0][0] + gLinear * sxm[0][1] + bLinear * sxm[0][2]) * 100,
-			(rLinear * sxm[1][0] + gLinear * sxm[1][1] + bLinear * sxm[1][2]) * 100,
-			(rLinear * sxm[2][0] + gLinear * sxm[2][1] + bLinear * sxm[2][2]) * 100
+			(rLinear * sxm[0][0] + gLinear * sxm[0][1] + bLinear * sxm[0][2]),
+			(rLinear * sxm[1][0] + gLinear * sxm[1][1] + bLinear * sxm[1][2]),
+			(rLinear * sxm[2][0] + gLinear * sxm[2][1] + bLinear * sxm[2][2])
 		);
 	}
 
@@ -334,6 +367,18 @@ export class XYZColor extends Color {
 		this.z = z;
 	}
 
+	toRGBColor() {
+		const rLinear = xyzToRed(this.x, this.y, this.z);
+		const gLinear = xyzToGreen(this.x, this.y, this.z);
+		const bLinear = xyzToBlue(this.x, this.y, this.z);
+
+		const r = transfer(rLinear) * 255;
+		const g = transfer(gLinear) * 255;
+		const b = transfer(bLinear) * 255;
+
+		return new RGBColor(r, g, b);
+	}
+
 	toXYZColor() {
 		return this;
 	}
@@ -381,33 +426,26 @@ export class LabColor extends Color {
 	}
 
 	toXYZColor() {
-		const l = ( this.l + 16 ) / 116;
-		const a = this.a / 500 + l;
-		const b = l - this.b / 200;
+		const epsilon = 0.008856;
+		const kappa = 903.3;
 
-		const [x, y, z] = [l, a, b].map((v, i) => {
-			return D65[i] * (Math.pow(v, 3) > 0.008856 ? Math.pow(v, 3) : ( v - 16 / 116 ) / 7.787);
-		});
+		const fy = (this.l + 16) / 116;
+		const fx = (this.a / 500) + fy;
+		const fz = fy - (this.b / 200)
+
+		const x = Math.pow(fx, 3) > epsilon ? Math.pow(fx, 3) : (116 * fx - 16) / kappa;
+		const y = this.l > epsilon * kappa ? Math.pow(fy, 3) : this.l / kappa;
+		const z = Math.pow(fz, 3) > epsilon ? Math.pow(fz, 3) : (116 * fz - 16) / kappa;
 
 		return new XYZColor(
-			x / 100,
-			y / 100,
-			z / 100
+			x * D65[0],
+			y * D65[1],
+			z * D65[2]
 		);
 	}
 
 	toRGBColor() {
-		const xyz = this.toXYZColor();
-
-		const rLinear = xyz.x *  3.2406 + xyz.y * -1.5372 + xyz.z * -0.4986;
-		const gLinear = xyz.x * -0.9689 + xyz.y *  1.8758 + xyz.z *  0.0415;
-		const bLinear = xyz.x *  0.0557 + xyz.y * -0.2040 + xyz.z *  1.0570;
-
-		const r = transfer(rLinear) * 255;
-		const g = transfer(gLinear) * 255;
-		const b = transfer(bLinear) * 255;
-
-		return new RGBColor(r, g, b);
+		return this.toXYZColor().toRGBColor();
 	}
 }
 

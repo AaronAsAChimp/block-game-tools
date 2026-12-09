@@ -1,5 +1,5 @@
-import { printImage, quantize, quantizedImageBuffer } from './quantizer.js';
-
+import { quantize, quantizedImageBuffer } from './quantizer.js';
+// import { printImageRGBA } from './console.js';
 import {RGBColor, RGBAColor, Color} from 'shared';
 
 
@@ -188,7 +188,7 @@ export class QuantizerColorExtractor extends ColorExtractor {
 		// if (filename.includes('bookshelf')) {
 		// if (filename.includes('rail')) {
 			// const image = quantizedImageBuffer(file.data, file.width, file.height);
-			// printImage(image, file.width, file.height);
+			// printImageRGBA(image, file.width, file.height);
 		// 	console.log(mostCommon.map(c => {
 		// 		return `${toPixel(c.color)} - ${toHex(c.color)} - ${c.population}`
 		// 	}).join('\n'));

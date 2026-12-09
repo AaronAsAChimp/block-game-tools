@@ -1,4 +1,4 @@
-import { RGBColor } from "shared/src/color";
+import { LabColor, RGBColor, XYZColor } from "shared/src/color";
 
 export function coordToIndex(width, x, y) {
 	return y * (width * 4) + x * 4;

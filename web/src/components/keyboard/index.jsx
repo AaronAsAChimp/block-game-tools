@@ -1,10 +1,9 @@
-import * as Tone from 'tone';
-import styles from './styles.module.css';
-import { DATA_DIR } from '../../consts';
-import { useRef } from 'react';
-import { useEffect } from 'react';
-import { noteUrlsStore } from '../../context/note-store';
 import { useStore } from '@nanostores/react';
+import classNames from 'classnames';
+import { useEffect, useRef } from 'react';
+import * as Tone from 'tone';
+import { noteUrlsStore } from '../../context/note-store';
+import styles from './styles.module.css';
 
 
 const KEYS = [
@@ -186,11 +185,11 @@ export function Keyboard() {
 		}
 	}, [noteUrls]);
 
-	return <div>
+	return <div className={styles['keyboard']}>
 		{ KEYS.map((key) => {
 			return <button
 				onClick={() => playTone(key.semitone)}
-				className={key.natural ? styles['white-key'] : styles['black-key']}>
+				className={classNames([styles['key'], key.natural ? styles['white-key'] : styles['black-key']])}>
 				{ key.text }
 			</button>
 		})}

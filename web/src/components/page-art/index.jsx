@@ -212,6 +212,7 @@ export function ArtBlocker() {
 			}
 
 			ctx.clearRect(0, 0, width, height);
+			ctx.imageSmoothingEnabled = false;
 			ctx.drawImage(image, 0, 0, width, height);
 
 			setImageData(ctx.getImageData(0, 0, width, height));

@@ -14,10 +14,11 @@ import { Animation } from './animation.js';
 import { BoundingBox } from "./bounding-box.js";
 import { BasicColorExtractor, QuantizerColorExtractor, SaturatedColorExtractor } from './color-extractor.js';
 import { buildTintMap, tintTexture } from './color-shift.js';
-import { Tetrahedralization, writeTetrahedron } from './delaunay.js';
+// import { Tetrahedralization, writeTetrahedron } from './delaunay.js';
 import { walk } from './file.js';
 import { OBJFile } from './objfile.js';
 import { copySounds } from './sounds.js';
+import { MissingColors } from './missing-colors.js';
 
 /**
  * @typedef {{[blockId: string]: string[] }} TextureMap
@@ -317,8 +318,9 @@ await fs.promises.mkdir(extractedSoundsPath, {
 // Generate the voids
 // 
 
-const voidsBbox = bounds.toBoundingBox3d();
-const tetrahedralization = new Tetrahedralization(voidsBbox);
+// const voidsBbox = bounds.toBoundingBox3d();
+// const tetrahedralization = new Tetrahedralization(voidsBbox);
+const missingColors = new MissingColors()
 
 //
 // Build the note block data
@@ -391,8 +393,9 @@ for await (const filename of walk(dirPath, '.png')) {
 
 		const average = palette.average.toLabColor();
 
-		tetrahedralization.add([average.a, average.l, average.b]);
+		// tetrahedralization.add([average.a, average.l, average.b]);
 
+		missingColors.addColor(average);
 	} else {
 		console.log('No color:', filename);
 	}
@@ -496,30 +499,43 @@ boundsObjOutput.close();
 
 // Write out voids
 
-const tetras = tetrahedralization.getTetrahedrons();
-const meshDir = path.join(extractPath, '/meshes');
+const colors = missingColors.findMissing();
 
-fs.promises.mkdir(meshDir, {
-	recursive: true
-});
+if (colors.length) {
+	for (const color of colors) {
+		const missingColorRgb = color.toRGBColor();
 
-tetras.sort((a, b) => {
-	return b.volume() - a.volume();
-});
-
-const topTetras = tetras.slice(0, 5);
-
-for (let i = 0; i < topTetras.length; i++) {
-	const objfile = new OBJFile();
-	writeTetrahedron(objfile, topTetras[i]);
-	const centroid = topTetras[i].centroid();
-	const missingColor = new LabColor(centroid[1], centroid[0], centroid[2]);
-	const missingColorRgb = missingColor.toRGBColor();
-
-	// console.log(missingColorRgb);
-
-	console.log(chalk.rgb(Math.floor(missingColorRgb.r), Math.floor(missingColorRgb.g), Math.floor(missingColorRgb.b))('\u2588'));
-	console.log('Missing color', missingColorRgb.toCSS());
-
-	await fs.promises.writeFile(path.join(meshDir, `void-${i}.obj`), objfile.toString());
+		console.log(chalk.rgb(Math.floor(missingColorRgb.r), Math.floor(missingColorRgb.g), Math.floor(missingColorRgb.b))('\u2588'));
+		console.log('Missing color', missingColorRgb.toCSS());
+	}
+} else {
+	console.log('No missing colors, check if there are any colors to begin with');
 }
+
+// const tetras = tetrahedralization.getTetrahedrons();
+// const meshDir = path.join(extractPath, '/meshes');
+
+// fs.promises.mkdir(meshDir, {
+// 	recursive: true
+// });
+
+// tetras.sort((a, b) => {
+// 	return b.volume() - a.volume();
+// });
+
+// const topTetras = tetras.slice(0, 5);
+
+// for (let i = 0; i < topTetras.length; i++) {
+// 	const objfile = new OBJFile();
+// 	writeTetrahedron(objfile, topTetras[i]);
+// 	const centroid = topTetras[i].centroid();
+// 	const missingColor = new LabColor(centroid[1], centroid[0], centroid[2]);
+// 	const missingColorRgb = missingColor.toRGBColor();
+
+// 	// console.log(missingColorRgb);
+
+// 	console.log(chalk.rgb(Math.floor(missingColorRgb.r), Math.floor(missingColorRgb.g), Math.floor(missingColorRgb.b))('\u2588'));
+// 	console.log('Missing color', missingColorRgb.toCSS());
+
+// 	await fs.promises.writeFile(path.join(meshDir, `void-${i}.obj`), objfile.toString());
+// }
