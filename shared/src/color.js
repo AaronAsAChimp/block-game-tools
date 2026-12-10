@@ -1,7 +1,7 @@
 // X, Y, Z of a "D65" light source.
 // "D65" is a standard 6500K Daylight light source.
 // https://en.wikipedia.org/wiki/Illuminant_D65
-const D65 = [95.047, 100, 108.883];
+const D65 = [0.95047, 1, 1.08883];
 export const GAMMA = 2.4;
 const GAMMA_INV = 1 / GAMMA;
 

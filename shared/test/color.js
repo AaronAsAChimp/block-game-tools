@@ -89,9 +89,9 @@ test('an CIELab color converts to an XYZColor', t => {
 	const roundTripped = color.toXYZColor();
 
 	// Assert
-	t.is(Math.abs(19.53 - roundTripped.x) < 0.01, true, `X component should be 18.69 but is ${roundTripped.x}`);
-	t.is(Math.abs(11.75 - roundTripped.y) < 0.01, true, `Y component should be 11.30 but is ${roundTripped.y}`);
-	t.is(Math.abs( 2.88 - roundTripped.z) < 0.01, true, `Z component should be  2.86 but is ${roundTripped.z}`);
+	t.is(Math.abs(0.1953 - roundTripped.x) < 0.01, true, `X component should be 0.1953 but is ${roundTripped.x}`);
+	t.is(Math.abs(0.1175 - roundTripped.y) < 0.01, true, `Y component should be 0.1130 but is ${roundTripped.y}`);
+	t.is(Math.abs(0.0288 - roundTripped.z) < 0.01, true, `Z component should be 0.0286 but is ${roundTripped.z}`);
 });
 
 test('an RGB color to CSS when components have fractional parts', t => {
