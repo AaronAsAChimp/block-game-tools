@@ -74,6 +74,10 @@
         "stripped_poplar_log",
         "stripped_poplar_log_top"
     ],
+    "stripped_poplar_wood": [
+        "stripped_poplar_log",
+        "stripped_poplar_log_top"
+    ],
     "oxidized_cut_copper": [
         "oxidized_cut_copper"
     ],
@@ -143,12 +147,6 @@
         "calibrated_sculk_sensor_amethyst",
         "calibrated_sculk_sensor_input_side",
         "calibrated_sculk_sensor_top"
-    ],
-    "test_block": [
-        "test_block_log",
-        "test_block_start",
-        "test_block_accept",
-        "test_block_fail"
     ],
     "open_eyeblossom": [
         "open_eyeblossom",
@@ -1012,6 +1010,15 @@
     "gray_concrete_powder": [
         "gray_concrete_powder"
     ],
+    "icicle": [
+        "icicle_tip",
+        "icicle_middle",
+        "icicle_top",
+        "icicle_base",
+        "icicle_tip_merge",
+        "icicle_side",
+        "icicle_frustum"
+    ],
     "orange_terracotta": [
         "orange_terracotta"
     ],
@@ -1269,6 +1276,12 @@
     ],
     "warped_wart_block": [
         "warped_wart_block"
+    ],
+    "chiseled_soulshale": [
+        "chiseled_soulshale"
+    ],
+    "chiseled_packed_ice": [
+        "chiseled_packed_ice"
     ],
     "birch_log": [
         "birch_log",
@@ -1723,10 +1736,6 @@
     "dead_horn_coral_wall_fan": [
         "dead_horn_coral_fan"
     ],
-    "stripped_poplar_wood": [
-        "stripped_poplar_log",
-        "stripped_poplar_log_top"
-    ],
     "chorus_plant": [
         "chorus_plant"
     ],
@@ -1742,6 +1751,18 @@
     "gold_block": [
         "gold_block"
     ],
+    "packed_ice_brick_slab": [
+        "packed_ice_bricks"
+    ],
+    "packed_ice_brick_stairs": [
+        "packed_ice_bricks"
+    ],
+    "packed_ice_brick_wall": [
+        "packed_ice_bricks"
+    ],
+    "packed_ice_bricks": [
+        "packed_ice_bricks"
+    ],
     "gravel": [
         "gravel"
     ],
@@ -1750,6 +1771,10 @@
     ],
     "deepslate_gold_ore": [
         "deepslate_gold_ore"
+    ],
+    "calcite_pillar": [
+        "calcite_pillar_top",
+        "calcite_pillar_side"
     ],
     "birch_door": [
         "birch_door_top",
@@ -1772,6 +1797,11 @@
     "cyan_candle": [
         "cyan_candle",
         "cyan_candle_lit"
+    ],
+    "jukebox": [
+        "jukebox_bottom",
+        "jukebox_top",
+        "jukebox_side"
     ],
     "dead_fire_coral": [
         "dead_fire_coral"
@@ -1871,6 +1901,9 @@
     ],
     "copper_torch": [
         "copper_torch"
+    ],
+    "polished_calcite_bricks": [
+        "polished_calcite_bricks"
     ],
     "brown_stained_glass_pane": [
         "brown_stained_glass_pane_top",
@@ -2169,10 +2202,6 @@
     ],
     "spruce_shelf": [
         "spruce_shelf"
-    ],
-    "jukebox": [
-        "jukebox_top",
-        "jukebox_side"
     ],
     "white_shulker_box": [
         "white_shulker_box"
@@ -2519,6 +2548,12 @@
         "ancient_debris_top",
         "ancient_debris_side"
     ],
+    "brittle_ice": [
+        "brittle_ice_0",
+        "brittle_ice_1",
+        "brittle_ice_3",
+        "brittle_ice_2"
+    ],
     "white_terracotta": [
         "white_terracotta"
     ],
@@ -2685,6 +2720,9 @@
     ],
     "polished_diorite_stairs": [
         "polished_diorite"
+    ],
+    "ice_crystal": [
+        "ice_crystal"
     ],
     "cherry_wood": [
         "cherry_log"
@@ -2960,6 +2998,9 @@
     "dead_fire_coral_wall_fan": [
         "dead_fire_coral_fan"
     ],
+    "polished_calcite_slab": [
+        "polished_calcite_slab_side"
+    ],
     "mangrove_leaves": [
         "mangrove_leaves"
     ],
@@ -3015,6 +3056,9 @@
     ],
     "waxed_copper_lantern": [
         "copper_lantern"
+    ],
+    "polished_calcite": [
+        "polished_calcite"
     ],
     "stripped_jungle_log": [
         "stripped_jungle_log_top",
@@ -3331,9 +3375,6 @@
     "waxed_weathered_copper_trapdoor": [
         "weathered_copper_trapdoor"
     ],
-    "test_instance_block": [
-        "test_instance_block"
-    ],
     "dark_oak_hanging_sign": [
         "dark_oak_hanging_sign"
     ],
@@ -3357,6 +3398,18 @@
     ],
     "infested_cracked_stone_bricks": [
         "cracked_stone_bricks"
+    ],
+    "snow_brick_slab": [
+        "snow_bricks"
+    ],
+    "snow_brick_stairs": [
+        "snow_bricks"
+    ],
+    "snow_brick_wall": [
+        "snow_bricks"
+    ],
+    "snow_bricks": [
+        "snow_bricks"
     ],
     "black_concrete": [
         "black_concrete"

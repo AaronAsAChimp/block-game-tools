@@ -567,6 +567,25 @@
         "direction:any",
         "model:block"
     ],
+    "brittle_ice_0": [
+        "direction:any",
+        "model:block"
+    ],
+    "brittle_ice_1": [
+        "direction:any",
+        "model:block",
+        "unobtainable"
+    ],
+    "brittle_ice_2": [
+        "direction:any",
+        "model:block",
+        "unobtainable"
+    ],
+    "brittle_ice_3": [
+        "direction:any",
+        "model:block",
+        "unobtainable"
+    ],
     "brown_bed_foot_east": [
         "direction:side",
         "model:bed"
@@ -702,6 +721,14 @@
     ],
     "calcite": [
         "direction:any",
+        "model:block"
+    ],
+    "calcite_pillar_side": [
+        "direction:side",
+        "model:block"
+    ],
+    "calcite_pillar_top": [
+        "direction:side",
         "model:block"
     ],
     "calibrated_sculk_sensor_amethyst": [
@@ -903,6 +930,10 @@
         "direction:any",
         "model:block"
     ],
+    "chiseled_packed_ice": [
+        "direction:any",
+        "model:block"
+    ],
     "chiseled_polished_blackstone": [
         "direction:any",
         "model:block"
@@ -925,6 +956,10 @@
     ],
     "chiseled_sandstone": [
         "direction:side",
+        "model:block"
+    ],
+    "chiseled_soulshale": [
+        "direction:any",
         "model:block"
     ],
     "chiseled_stone_bricks": [
@@ -2247,6 +2282,44 @@
         "model:block",
         "transparent"
     ],
+    "ice_crystal": [
+        "direction:side",
+        "model:flower"
+    ],
+    "icicle_base": [
+        "direction:side",
+        "transparent"
+    ],
+    "icicle_frustum": [
+        "direction:side",
+        "model:other",
+        "transparent"
+    ],
+    "icicle_middle": [
+        "direction:side",
+        "model:other",
+        "transparent"
+    ],
+    "icicle_side": [
+        "direction:side",
+        "model:other",
+        "transparent"
+    ],
+    "icicle_tip": [
+        "direction:side",
+        "model:other",
+        "transparent"
+    ],
+    "icicle_tip_merge": [
+        "direction:side",
+        "model:other",
+        "transparent"
+    ],
+    "icicle_top": [
+        "direction:bottom",
+        "direction:top",
+        "model:other"
+    ],
     "iron_bars": [
         "direction:side",
         "model:pane"
@@ -2301,6 +2374,10 @@
     ],
     "jigsaw_top": [
         "direction:any",
+        "model:block"
+    ],
+    "jukebox_bottom": [
+        "direction:bottom",
         "model:block"
     ],
     "jukebox_side": [
@@ -3190,6 +3267,12 @@
         "direction:any",
         "model:block"
     ],
+    "packed_ice_bricks": [
+        "direction:any",
+        "model:block",
+        "model:slab",
+        "model:stair"
+    ],
     "packed_mud": [
         "direction:any",
         "model:block"
@@ -3492,6 +3575,19 @@
     "polished_blackstone_bricks": [
         "direction:any",
         "model:block"
+    ],
+    "polished_calcite": [
+        "direction:any",
+        "model:block"
+    ],
+    "polished_calcite_bricks": [
+        "direction:any",
+        "model:block"
+    ],
+    "polished_calcite_slab_side": [
+        "direction:side",
+        "model:block",
+        "model:slab"
     ],
     "polished_cinnabar": [
         "direction:any",
@@ -4319,6 +4415,12 @@
         "direction:any",
         "model:block"
     ],
+    "snow_bricks": [
+        "direction:any",
+        "model:block",
+        "model:slab",
+        "model:stair"
+    ],
     "soul_campfire_fire": [
         "direction:side",
         "model:other"
@@ -4723,31 +4825,6 @@
     "terracotta": [
         "direction:any",
         "model:block"
-    ],
-    "test_block_accept": [
-        "direction:any",
-        "model:block",
-        "unobtainable"
-    ],
-    "test_block_fail": [
-        "direction:any",
-        "model:block",
-        "unobtainable"
-    ],
-    "test_block_log": [
-        "direction:any",
-        "model:block",
-        "unobtainable"
-    ],
-    "test_block_start": [
-        "direction:any",
-        "model:block",
-        "unobtainable"
-    ],
-    "test_instance_block": [
-        "direction:any",
-        "model:other",
-        "unobtainable"
     ],
     "tinted_glass": [
         "direction:any",
